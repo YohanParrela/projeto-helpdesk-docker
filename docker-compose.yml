@@ -5,9 +5,10 @@ services:
     ports:
       - "127.0.0.1:8080:80"
     environment:
-      DB_NAME: helpdesk_db
       DB_USER: helpdesk
       DB_PASSWORD: ${DB_PASSWORD:?Copie .env.example para .env}
+    volumes:
+      - ./index.php:/var/www/html/index.php:ro
     depends_on:
       db:
         condition: service_healthy
@@ -15,20 +16,21 @@ services:
   db:
     image: mysql:8.0
     container_name: helpdesk_db
-    ports:
-      - "127.0.0.1:3307:3306"
+    restart: always
     environment:
       MYSQL_DATABASE: helpdesk_db
       MYSQL_USER: helpdesk
       MYSQL_PASSWORD: ${DB_PASSWORD:?Copie .env.example para .env}
       MYSQL_RANDOM_ROOT_PASSWORD: "yes"
       TZ: America/Sao_Paulo
+    ports:
+      - "127.0.0.1:3307:3306"
     volumes:
       - ./banco.sql:/docker-entrypoint-initdb.d/banco.sql:ro
       - dados_helpdesk:/var/lib/mysql
     healthcheck:
       test: ["CMD-SHELL", "MYSQL_PWD=\"$$MYSQL_PASSWORD\" mysql --protocol=TCP -h 127.0.0.1 -u \"$$MYSQL_USER\" -D \"$$MYSQL_DATABASE\" -e 'SELECT 1 FROM chamados LIMIT 1'"]
-      start_period: 3m
+      start_period: 4m
       interval: 5s
       timeout: 4s
       retries: 20
