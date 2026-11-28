@@ -28,6 +28,7 @@ services:
       - dados_helpdesk:/var/lib/mysql
     healthcheck:
       test: ["CMD-SHELL", "MYSQL_PWD=\"$$MYSQL_PASSWORD\" mysql --protocol=TCP -h 127.0.0.1 -u \"$$MYSQL_USER\" -D \"$$MYSQL_DATABASE\" -e 'SELECT 1 FROM chamados LIMIT 1'"]
+      start_period: 3m
       interval: 5s
       timeout: 4s
       retries: 20

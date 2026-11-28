@@ -19,7 +19,7 @@ docker compose up -d --build
 docker compose ps
 ```
 
-Confirme que `helpdesk_web` e `helpdesk_db` estão `Up`. Abra [http://localhost:8080](http://localhost:8080), preencha **Novo chamado** e clique em **Registrar chamado**. O chamado deve aparecer no topo da lista.
+A primeira inicialização do MySQL pode levar alguns minutos enquanto o banco é criado. Confirme que `helpdesk_web` e `helpdesk_db` estão `Up`. Abra [http://localhost:8080](http://localhost:8080), preencha **Novo chamado** e clique em **Registrar chamado**. O chamado deve aparecer no topo da lista.
 
 ## Como funciona
 
